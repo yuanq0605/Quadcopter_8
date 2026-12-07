@@ -24,5 +24,6 @@ void SBUS_Task(void);
 void SBUS_RxCpltCallback(void);
 void SBUS_RestartReceive(void);
 const SBUS_Status_t *SBUS_GetStatus(void);
+void SBUS_GetStatusSnapshot(SBUS_Status_t *status);
 
 #endif

@@ -9,26 +9,26 @@ static uint16_t ms5611_cal[7];
 
 static HAL_StatusTypeDef WriteMem(uint16_t address, uint8_t reg, uint8_t value)
 {
-  return HAL_I2C_Mem_Write(&hi2c2, address, reg, I2C_MEMADD_SIZE_8BIT,
+  return HAL_I2C_Mem_Write(&hi2c1, address, reg, I2C_MEMADD_SIZE_8BIT,
                            &value, 1, 50);
 }
 
 static HAL_StatusTypeDef ReadMem(uint16_t address, uint8_t reg, uint8_t *buffer, uint16_t length)
 {
-  return HAL_I2C_Mem_Read(&hi2c2, address, reg, I2C_MEMADD_SIZE_8BIT,
+  return HAL_I2C_Mem_Read(&hi2c1, address, reg, I2C_MEMADD_SIZE_8BIT,
                           buffer, length, 50);
 }
 
 static HAL_StatusTypeDef MS5611_Command(uint8_t command)
 {
-  return HAL_I2C_Master_Transmit(&hi2c2, MS5611_ADDRESS, &command, 1, 50);
+  return HAL_I2C_Master_Transmit(&hi2c1, MS5611_ADDRESS, &command, 1, 50);
 }
 
 static HAL_StatusTypeDef MS5611_ReadTwo(uint8_t command, uint16_t *value)
 {
   uint8_t buffer[2];
   if (MS5611_Command(command) != HAL_OK) return HAL_ERROR;
-  if (HAL_I2C_Master_Receive(&hi2c2, MS5611_ADDRESS, buffer, 2, 50) != HAL_OK)
+  if (HAL_I2C_Master_Receive(&hi2c1, MS5611_ADDRESS, buffer, 2, 50) != HAL_OK)
   {
     return HAL_ERROR;
   }
@@ -42,7 +42,7 @@ static uint32_t MS5611_ReadADC(uint8_t conversionCommand)
   if (MS5611_Command(conversionCommand) != HAL_OK) return 0;
   HAL_Delay(10);
   if (MS5611_Command(0x00) != HAL_OK) return 0;
-  if (HAL_I2C_Master_Receive(&hi2c2, MS5611_ADDRESS, buffer, 3, 50) != HAL_OK)
+  if (HAL_I2C_Master_Receive(&hi2c1, MS5611_ADDRESS, buffer, 3, 50) != HAL_OK)
   {
     return 0;
   }
@@ -55,15 +55,15 @@ uint8_t GY86_Init(void)
   uint8_t ok = 1;
   HAL_Delay(20);
 
-  if (HAL_I2C_IsDeviceReady(&hi2c2, MPU6050_ADDRESS, 3, 20) != HAL_OK)
+  if (HAL_I2C_IsDeviceReady(&hi2c1, MPU6050_ADDRESS, 3, 20) != HAL_OK)
   {
     ok = 0;
   }
-  if (HAL_I2C_IsDeviceReady(&hi2c2, HMC5883L_ADDRESS, 3, 20) != HAL_OK)
+  if (HAL_I2C_IsDeviceReady(&hi2c1, HMC5883L_ADDRESS, 3, 20) != HAL_OK)
   {
     ok = 0;
   }
-  if (HAL_I2C_IsDeviceReady(&hi2c2, MS5611_ADDRESS, 3, 20) != HAL_OK)
+  if (HAL_I2C_IsDeviceReady(&hi2c1, MS5611_ADDRESS, 3, 20) != HAL_OK)
   {
     ok = 0;
   }

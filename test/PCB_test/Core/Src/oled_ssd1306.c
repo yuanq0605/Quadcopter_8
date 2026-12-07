@@ -55,7 +55,7 @@ static const uint8_t font5x7[][5] = {
 static HAL_StatusTypeDef OLED_Command(uint8_t command)
 {
   uint8_t data[2] = {0x00, command};
-  return HAL_I2C_Master_Transmit(&hi2c1, OLED_I2C_ADDRESS, data, 2, 100);
+  return HAL_I2C_Master_Transmit(&hi2c2, OLED_I2C_ADDRESS, data, 2, 100);
 }
 
 static HAL_StatusTypeDef OLED_Data(const uint8_t *data, uint16_t length)
@@ -64,47 +64,63 @@ static HAL_StatusTypeDef OLED_Data(const uint8_t *data, uint16_t length)
   uint8_t packet[129];
   packet[0] = 0x40;
   for (uint16_t i = 0; i < length; i++) packet[i + 1] = data[i];
-  return HAL_I2C_Master_Transmit(&hi2c1, OLED_I2C_ADDRESS, packet, length + 1, 100);
+  return HAL_I2C_Master_Transmit(&hi2c2, OLED_I2C_ADDRESS, packet, length + 1, 100);
 }
 
 uint8_t OLED_Init(void)
 {
-  if (HAL_I2C_IsDeviceReady(&hi2c1, OLED_I2C_ADDRESS, 3, 20) != HAL_OK)
+  uint32_t start = HAL_GetTick();
+  uint8_t device_ready = 0;
+  oled_ready = 0;
+
+  while ((uint32_t)(HAL_GetTick() - start) < 1000U)
   {
-    oled_ready = 0;
+    if (HAL_I2C_IsDeviceReady(&hi2c2, OLED_I2C_ADDRESS, 1, 10) == HAL_OK)
+    {
+      device_ready = 1;
+      break;
+    }
+    HAL_Delay(10);
+  }
+  if (!device_ready)
+  {
     return 0;
   }
 
   static const uint8_t init_commands[] = {
     0xAE,0xD5,0x80,0xA8,0x3F,0xD3,0x00,0x40,0x8D,0x14,
-    0x20,0x00,0xA1,0xC8,0xDA,0x12,0x81,0xCF,0xD9,0xF1,
+    0x20,0x02,0xA1,0xC8,0xDA,0x12,0x81,0xCF,0xD9,0xF1,
     0xDB,0x40,0xA4,0xA6,0xAF
   };
   for (uint16_t i = 0; i < sizeof(init_commands); i++)
   {
     if (OLED_Command(init_commands[i]) != HAL_OK)
     {
-      oled_ready = 0;
       return 0;
     }
+    if (i == 9U) HAL_Delay(10);
   }
   oled_ready = 1;
-  OLED_Clear();
-  return 1;
+  return OLED_Clear();
 }
 
-void OLED_Clear(void)
+uint8_t OLED_Clear(void)
 {
-  if (!oled_ready) return;
+  if (!oled_ready) return 0;
   uint8_t line[128];
   for (uint16_t i = 0; i < sizeof(line); i++) line[i] = 0;
   for (uint8_t page = 0; page < 8; page++)
   {
-    OLED_Command(0xB0 | page);
-    OLED_Command(0x00);
-    OLED_Command(0x10);
-    OLED_Data(line, sizeof(line));
+    if (OLED_Command(0xB0 | page) != HAL_OK ||
+        OLED_Command(0x00) != HAL_OK ||
+        OLED_Command(0x10) != HAL_OK ||
+        OLED_Data(line, sizeof(line)) != HAL_OK)
+    {
+      oled_ready = 0;
+      return 0;
+    }
   }
+  return 1;
 }
 
 static const uint8_t *OLED_Glyph(char c)
@@ -113,12 +129,16 @@ static const uint8_t *OLED_Glyph(char c)
   return font5x7[0];
 }
 
-void OLED_Print(uint8_t page, uint8_t column, const char *text)
+uint8_t OLED_Print(uint8_t page, uint8_t column, const char *text)
 {
-  if (!oled_ready) return;
-  OLED_Command(0xB0 | (page & 0x07));
-  OLED_Command(0x00 | (column & 0x0F));
-  OLED_Command(0x10 | ((column >> 4) & 0x0F));
+  if (!oled_ready) return 0;
+  if (OLED_Command(0xB0 | (page & 0x07)) != HAL_OK ||
+      OLED_Command(0x00 | (column & 0x0F)) != HAL_OK ||
+      OLED_Command(0x10 | ((column >> 4) & 0x0F)) != HAL_OK)
+  {
+    oled_ready = 0;
+    return 0;
+  }
 
   uint8_t buffer[128];
   uint16_t length = 0;
@@ -128,19 +148,20 @@ void OLED_Print(uint8_t page, uint8_t column, const char *text)
     for (uint8_t i = 0; i < 5; i++) buffer[length++] = glyph[i];
     buffer[length++] = 0;
   }
-  if (length) OLED_Data(buffer, length);
+  if (length && OLED_Data(buffer, length) != HAL_OK) oled_ready = 0;
+  return oled_ready;
 }
 
-void OLED_UpdateStatus(const char *line0,
-                       const char *line1,
-                       const char *line2,
-                       const char *line3,
-                       const char *line4,
-                       const char *line5,
-                       const char *line6,
-                       const char *line7)
+uint8_t OLED_UpdateStatus(const char *line0,
+                          const char *line1,
+                          const char *line2,
+                          const char *line3,
+                          const char *line4,
+                          const char *line5,
+                          const char *line6,
+                          const char *line7)
 {
-  OLED_Clear();
+  if (!OLED_Clear()) return 0;
   OLED_Print(0, 0, line0);
   OLED_Print(1, 0, line1);
   OLED_Print(2, 0, line2);
@@ -149,4 +170,5 @@ void OLED_UpdateStatus(const char *line0,
   OLED_Print(5, 0, line5);
   OLED_Print(6, 0, line6);
   OLED_Print(7, 0, line7);
+  return oled_ready;
 }

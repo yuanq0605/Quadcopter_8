@@ -1,0 +1,4 @@
+Removed Pin From Net: NetName=GND Pin=U2-1
+Removed Pin From Net: NetName=NetU1_2 Pin=U2-2
+Added Pin To Net: NetName=NetU1_2 Pin=U2-1
+Added Pin To Net: NetName=GND Pin=U2-2
