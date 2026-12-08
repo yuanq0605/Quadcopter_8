@@ -1,0 +1,4 @@
+Dependencies for Project 'Project', Target 'Target_1': (DO NOT MODIFY !)
+CompilerVersion: 6240000::V6.24::ARMCLANG
+F (.\start.s)(0x6B17EFB6)(--target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -masm=auto  -Wa,armasm,--diag_suppress=A1950W -c-gdwarf-4 -masm=auto-ID:/Keil5/ARM/PACK/Keil/STM32F4xx_DFP/3.1.1/Device/Include-Wa,armasm,--pd,"__UVISION_VERSION SETA 543" -Wa,armasm,--pd,"STM32F401xE SETA 1"-o ./objects/start.o)
+F (.\main.s)(0x6B17EEB8)(--target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -masm=auto  -Wa,armasm,--diag_suppress=A1950W -c-gdwarf-4 -masm=auto-ID:/Keil5/ARM/PACK/Keil/STM32F4xx_DFP/3.1.1/Device/Include-Wa,armasm,--pd,"__UVISION_VERSION SETA 543" -Wa,armasm,--pd,"STM32F401xE SETA 1"-o ./objects/main.o)

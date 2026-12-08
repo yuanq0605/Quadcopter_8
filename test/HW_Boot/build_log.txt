@@ -1,0 +1,17 @@
+*** Using Compiler 'V6.24', folder: 'D:\Keil5\ARM\ARMCLANG\Bin'
+Build target 'Target_1'
+"main.s", line 68: Warning: A1581W: Added 2 bytes of padding at address 0x5e
+   68 00000060  END
+0 Errors, 1 Warning
+assembling main.s...
+"start.s", line 93: Warning: A1581W: Added 2 bytes of padding at address 0x2e
+   93 00000030  END
+0 Errors, 1 Warning
+assembling start.s...
+linking...
+.\Objects\Project.sct(8): warning: L6314W: No section matches pattern *(InRoot$$Sections).
+Program Size: Code=180 RO-data=64 RW-data=0 ZI-data=1024  
+Finished: 0 information, 1 warning and 0 error messages.
+FromELF: creating hex file...
+".\Objects\Project.axf" - 0 Error(s), 1 Warning(s).
+Build Time Elapsed:  00:00:01
