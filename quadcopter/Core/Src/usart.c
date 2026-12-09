@@ -21,7 +21,8 @@
 #include "usart.h"
 
 /* USER CODE BEGIN 0 */
-
+#include "hm10.h"
+#include "sbus.h"
 /* USER CODE END 0 */
 
 UART_HandleTypeDef huart1;
@@ -40,7 +41,7 @@ void MX_USART1_UART_Init(void)
 
   /* USER CODE END USART1_Init 1 */
   huart1.Instance = USART1;
-  huart1.Init.BaudRate = 115200;
+  huart1.Init.BaudRate = 9600;
   huart1.Init.WordLength = UART_WORDLENGTH_8B;
   huart1.Init.StopBits = UART_STOPBITS_1;
   huart1.Init.Parity = UART_PARITY_NONE;
@@ -69,10 +70,10 @@ void MX_USART6_UART_Init(void)
 
   /* USER CODE END USART6_Init 1 */
   huart6.Instance = USART6;
-  huart6.Init.BaudRate = 115200;
-  huart6.Init.WordLength = UART_WORDLENGTH_8B;
-  huart6.Init.StopBits = UART_STOPBITS_1;
-  huart6.Init.Parity = UART_PARITY_NONE;
+  huart6.Init.BaudRate = 100000;
+  huart6.Init.WordLength = UART_WORDLENGTH_9B;
+  huart6.Init.StopBits = UART_STOPBITS_2;
+  huart6.Init.Parity = UART_PARITY_EVEN;
   huart6.Init.Mode = UART_MODE_TX_RX;
   huart6.Init.HwFlowCtl = UART_HWCONTROL_NONE;
   huart6.Init.OverSampling = UART_OVERSAMPLING_16;
@@ -182,6 +183,57 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
 }
 
 /* USER CODE BEGIN 1 */
+/*
+ * HAL 的串口回调是弱符号，必须在 USER CODE 段里定义一次并按句柄分发，
+ * 否则 SBUS 收到整帧、蓝牙收到字节都不会有人处理。
+ */
 
+/**
+  * @brief  USART6 + DMA 的接收事件（收满 25 字节或线路空闲）
+  */
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
+{
+  if (huart == &huart6)
+  {
+    SBUS_RxEventCallback(Size);
+  }
+}
+
+/**
+  * @brief  逐字节接收完成（蓝牙）
+  */
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+  if (huart == &huart1)
+  {
+    HM10_RxCpltCallback();
+  }
+}
+
+/**
+  * @brief  逐字节发送完成（蓝牙发送队列续发）
+  */
+void HAL_UART_TxCpltCallback(UART_HandleTypeDef *huart)
+{
+  if (huart == &huart1)
+  {
+    HM10_TxCpltCallback();
+  }
+}
+
+/**
+  * @brief  串口错误：SBUS 重新同步帧头，蓝牙清溢出后重启接收（E06）
+  */
+void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
+{
+  if (huart == &huart6)
+  {
+    SBUS_ErrorCallback();
+  }
+  else if (huart == &huart1)
+  {
+    HM10_ErrorCallback();
+  }
+}
 /* USER CODE END 1 */
 
