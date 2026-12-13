@@ -14,8 +14,10 @@ static uint8_t hm10_tx_head;
 static volatile uint8_t hm10_tx_tail;
 static uint8_t hm10_tx_byte;
 static volatile uint8_t hm10_tx_busy;
+#if PCB_TEST_MODULE != TEST_MODULE_ALL
 static uint32_t next_status_ms;
 static const uint8_t hm10_status_text[] = "PCB_TEST OK\r\n";
+#endif
 
 static void HM10_QueueReceivedBytes(void)
 {
@@ -37,6 +39,7 @@ static void HM10_QueueReceivedBytes(void)
   }
 }
 
+#if PCB_TEST_MODULE != TEST_MODULE_ALL
 static void HM10_QueueStatusText(void)
 {
   uint8_t used = (uint8_t)((hm10_tx_head - hm10_tx_tail) &
@@ -56,6 +59,7 @@ static void HM10_QueueStatusText(void)
     hm10_tx_head = (uint8_t)((hm10_tx_head + 1U) & HM10_TX_QUEUE_MASK);
   }
 }
+#endif
 
 static void HM10_StartTransmit(void)
 {
@@ -91,7 +95,9 @@ uint8_t HM10_Init(void)
   hm10_tx_head = 0U;
   hm10_tx_tail = 0U;
   hm10_tx_busy = 0U;
+#if PCB_TEST_MODULE != TEST_MODULE_ALL
   next_status_ms = HAL_GetTick();
+#endif
 
   if (HAL_UART_Receive_IT(&huart1, &hm10_rx_byte, 1) != HAL_OK)
   {
@@ -142,6 +148,7 @@ void HM10_TxCpltCallback(void)
 
 void HM10_Task(void)
 {
+#if PCB_TEST_MODULE != TEST_MODULE_ALL
   uint32_t now = HAL_GetTick();
   if ((int32_t)(now - next_status_ms) >= 0)
   {
@@ -151,6 +158,7 @@ void HM10_Task(void)
       HM10_QueueStatusText();
     }
   }
+#endif
 
   HM10_QueueReceivedBytes();
   HM10_StartTransmit();
