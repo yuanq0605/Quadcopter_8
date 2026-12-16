@@ -21,6 +21,9 @@
 
 #define EVT_BUF_SIZE 40U
 
+/* 调试开关：1 = 解锁时跳过“校准有效”检查（仅台架链路测试用，正式飞行必须改回 0） */
+#define APP_ARM_SKIP_CAL_CHECK 1
+
 /* 内部状态：对外只通过 MainCtrl_* 接口访问 */
 typedef struct
 {
@@ -257,10 +260,12 @@ static uint8_t ArmCheck(uint8_t throttle_low, uint8_t *reject)
     {
         bits |= ARM_REJECT_SELFTEST;
     }
+#if (APP_ARM_SKIP_CAL_CHECK == 0)
     if (s_ctrl.calib_valid == 0U)
     {
         bits |= ARM_REJECT_CALIB;
     }
+#endif
     if (sb.link_ok == 0U)
     {
         bits |= ARM_REJECT_LINK;

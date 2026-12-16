@@ -67,15 +67,15 @@ static void MPU6050_Init(void)
     I2C_WriteReg(MPU6050_ADDR, 0x1B, 0x18);
     I2C_WriteReg(MPU6050_ADDR, 0x1A, 0x03);
     I2C_WriteReg(MPU6050_ADDR, 0x19, 0x09);
-}
-
-static void HMC5883L_Init(void)
-{
+	
     // 开启 MPU6050 旁路模式
     I2C_WriteReg(MPU6050_ADDR, 0x6A, 0x00);
     I2C_WriteReg(MPU6050_ADDR, 0x37, 0x02);
     HAL_Delay(10);
+}
 
+static void HMC5883L_Init(void)
+{
     I2C_WriteReg(HMC5883L_ADDR, 0x00, 0x70);
     I2C_WriteReg(HMC5883L_ADDR, 0x01, 0x20);
     I2C_WriteReg(HMC5883L_ADDR, 0x02, 0x00);
@@ -160,17 +160,18 @@ void GY86_Init(void)
 
     /* I2C 扫描：三个器件都应应答 */
     if (I2C_Probe(MPU6050_ADDR) == I2C_OK) found |= GY86_DEV_MPU;
-    if (I2C_Probe(HMC5883L_ADDR) == I2C_OK) found |= GY86_DEV_HMC;
-    if (I2C_Probe(MS5611_ADDR) == I2C_OK) found |= GY86_DEV_BARO;
 
     if ((found & GY86_DEV_MPU) != 0U)
     {
         MPU6050_Init();
+		if (I2C_Probe(HMC5883L_ADDR) == I2C_OK) found |= GY86_DEV_HMC;
         if ((found & GY86_DEV_HMC) != 0U)
         {
             HMC5883L_Init();
         }
     }
+	
+    if (I2C_Probe(MS5611_ADDR) == I2C_OK) found |= GY86_DEV_BARO;
     if ((found & GY86_DEV_BARO) != 0U)
     {
         status = I2C_WriteCmd(MS5611_ADDR, 0x1E);     /* 复位 */
