@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<title>综合项目I总结报告骨架</title>
+<style>
+:root {
+  --ff-body: "SimSun", "宋体", serif;
+  --ff-heading: "SimHei", "黑体", sans-serif;
+  --ff-mono: "Consolas", monospace;
+  --ff-num: "Times New Roman", serif;
+  --fs-page: 9pt;
+  --fs-body: 12pt;
+  --fs-h1: 15pt;
+  --fs-h2: 14pt;
+  --fs-h3: 12pt;
+  --fs-small: 10.5pt;
+  --fs-cover-title: 22pt;
+  --lh-body: 20pt;
+  --lh-code: 12pt;
+  --fw-bold: 700;
+  --fw-normal: 400;
+  --color-primary: #212121;
+  --color-text: #000000;
+  --color-muted: #555555;
+  --color-border: #999999;
+  --color-hint-bg: #F2F2F2;
+  --spacing-paragraph: 0.5em;
+  --spacing-section: 1.5em;
+  --margin-page: 3.5cm 3cm;
+  --page-content-width: 15cm;
+}
+@page {
+  margin: 3.5cm 3cm;
+  @top-center { content: "信软学院进阶式挑战性综合项目I报告"; font-family: var(--ff-body); font-size: var(--fs-small); }
+  @bottom-center { content: counter(page); font-family: var(--ff-num); font-size: var(--fs-page); }
+}
+@page cover {
+  margin: 3.5cm 3cm;
+  @top-center { content: none; }
+  @bottom-center { content: none; }
+}
+body { max-width: var(--page-content-width); margin-left: auto; margin-right: auto; }
+p { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-indent: 2em; text-align: justify; margin-bottom: var(--spacing-paragraph); }
+h1 { font-family: var(--ff-heading); font-size: var(--fs-h1); font-weight: var(--fw-bold); color: var(--color-primary); text-align: center; text-indent: 0; line-height: var(--lh-body); margin-top: var(--spacing-section); margin-bottom: var(--spacing-section); }
+h2 { font-family: var(--ff-heading); font-size: var(--fs-h2); font-weight: var(--fw-bold); color: var(--color-primary); text-align: left; text-indent: 0; line-height: var(--lh-body); margin-top: var(--spacing-section); margin-bottom: var(--spacing-paragraph); }
+h3 { font-family: var(--ff-heading); font-size: var(--fs-h3); font-weight: var(--fw-bold); color: var(--color-primary); text-align: left; text-indent: 0; line-height: var(--lh-body); margin-top: var(--spacing-paragraph); margin-bottom: var(--spacing-paragraph); }
+.front-title { font-family: var(--ff-heading); font-size: var(--fs-h1); font-weight: var(--fw-bold); color: var(--color-primary); text-align: center; text-indent: 0; line-height: var(--lh-body); margin-top: var(--spacing-section); margin-bottom: var(--spacing-section); }
+.cover-title { font-family: var(--ff-heading); font-size: var(--fs-cover-title); font-weight: var(--fw-bold); color: var(--color-primary); text-align: center; text-indent: 0; line-height: var(--lh-body); margin-top: var(--spacing-section); margin-bottom: var(--spacing-section); }
+.cover-line { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-align: center; text-indent: 0; margin-bottom: var(--spacing-paragraph); }
+.cover-field { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-align: left; text-indent: 0; margin-bottom: var(--spacing-paragraph); }
+.hint { font-family: var(--ff-body); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-muted); text-indent: 0; text-align: left; background-color: var(--color-hint-bg); margin-bottom: var(--spacing-paragraph); }
+.caption { font-family: var(--ff-body); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text); text-align: center; text-indent: 0; margin-bottom: var(--spacing-paragraph); }
+.toc-title { font-family: var(--ff-heading); font-size: var(--fs-h1); font-weight: var(--fw-bold); color: var(--color-primary); text-align: center; text-indent: 0; line-height: var(--lh-body); margin-bottom: var(--spacing-section); }
+.toc-list, .toc-list ol, .toc-list ul { list-style: none; }
+.toc-list li, .toc-list ol li { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-indent: 0; }
+.toc-list a { color: var(--color-text); }
+table { width: 100%; border-collapse: collapse; margin-bottom: var(--spacing-paragraph); }
+caption { font-family: var(--ff-body); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text); text-align: center; text-indent: 0; margin-bottom: var(--spacing-paragraph); }
+th { font-family: var(--ff-heading); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text); text-align: left; text-indent: 0; border: 1px solid var(--color-border); }
+td { font-family: var(--ff-body); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text); text-align: left; text-indent: 0; border: 1px solid var(--color-border); }
+td p { font-family: var(--ff-body); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text); text-indent: 0; text-align: left; }
+.code { font-family: var(--ff-mono); font-size: var(--fs-small); line-height: var(--lh-code); color: var(--color-text); text-indent: 0; text-align: left; }
+</style>
+</head>
+<body>
+
+<section role="cover">
+  <p class="cover-line" style="text-align:center;text-indent:0;">信息与软件工程学院</p>
+  <p class="cover-title" style="text-align:center;text-indent:0;">综合项目I总结报告</p>
+  <p class="cover-field" style="text-align:left;text-indent:0;">课程名称：【待填：教务系统选课名称】</p>
+  <p class="cover-field" style="text-align:left;text-indent:0;">所在系别：【待填：如 软件工程（嵌入式系统）】</p>
+  <p class="cover-field" style="text-align:left;text-indent:0;">学　　期：【待填：2026-2027-1】</p>
+  <p class="cover-field" style="text-align:left;text-indent:0;">课题名称：【待填：以指导教师发布的任务书中课题名称为准，不得简写】</p>
+  <p class="cover-field" style="text-align:left;text-indent:0;">指导教师：【待填：以实际指导教师署名】</p>
+  <p class="cover-field" style="text-align:left;text-indent:0;">学生信息：</p>
+  <table>
+    <caption>学生信息</caption>
+    <colgroup><col width="16%"><col width="42%"><col width="42%"></colgroup>
+    <thead><tr><th>序号</th><th>学号</th><th>姓名</th></tr></thead>
+    <tbody>
+      <tr><td>1（组长）</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>2</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>3</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>4</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section role="body" data-page-restart="1">
+  <p class="front-title" style="text-align:center;text-indent:0;">摘 要</p>
+  <p style="text-indent:2em;">【待填：摘要正文，150～200字。内容应包括课题设计意义、完成的主要工作、形成的重要结论；语言力求精炼，突出报告主要成果及创新性】</p>
+  <p style="text-indent:0;">关键词：【待填：3～5个，从正文或标题中挑选能表达报告主要内容的词语，以逗号分隔】</p>
+</section>
+
+<section role="cover">
+<nav class="doc-toc" aria-label="文档目录">
+  <p class="toc-title" style="text-align:center;text-indent:0;">目 录</p>
+  <ol class="toc-list">
+    <li><a href="#section-1">第1章 项目需求与总体设计</a>
+      <ol>
+        <li>1.1 课程设计目的与任务</li>
+        <li>1.2 需求分析与建模</li>
+        <li>1.3 复杂工程问题归纳</li>
+        <li>1.4 总体结构设计</li>
+        <li>1.5 实施方案与可行性研究</li>
+      </ol>
+    </li>
+    <li><a href="#section-2">第2章 硬件子系统设计与实现</a>
+      <ol>
+        <li>2.1 硬件总体与模块划分</li>
+        <li>2.2 STM32硬件原理图设计</li>
+        <li>2.3 STM32硬件PCB图设计</li>
+        <li>2.4 四轴飞行器转接板原理图及PCB图设计与制作</li>
+        <li>2.5 接收机接口与信号定义</li>
+        <li>2.6 硬件实现困难与解决</li>
+      </ol>
+    </li>
+    <li><a href="#section-3">第3章 软件子系统设计与实现</a>
+      <ol>
+        <li>3.1 软件总体设计与裸机架构</li>
+        <li>3.2 三大模块裸机驱动实现</li>
+        <li>3.3 接收机命令的接收与解析</li>
+        <li>3.4 启动硬件子系统</li>
+        <li>3.5 在自研硬件上实现裸机软件集成</li>
+        <li>3.6 验证与测试</li>
+      </ol>
+    </li>
+    <li><a href="#section-4">第4章 存在的主要问题与解决方案</a>
+      <ol>
+        <li>4.1 存在的主要问题</li>
+        <li>4.2 解决方案与文献依据</li>
+        <li>4.3 遗留问题与后续阶段设想</li>
+      </ol>
+    </li>
+    <li><a href="#section-5">第5章 执行情况与完成度</a>
+      <ol>
+        <li>5.1 执行时间线与里程碑</li>
+        <li>5.2 任务完成度对照</li>
+        <li>5.3 工作量与成果清单</li>
+      </ol>
+    </li>
+    <li><a href="#section-6">第6章 分工协作与交流情况</a>
+      <ol>
+        <li>6.1 分工矩阵</li>
+        <li>6.2 协作机制与指导记录</li>
+        <li>6.3 每人独立完成的工作说明</li>
+        <li>6.4 交流与组内互评</li>
+      </ol>
+    </li>
+    <li><a href="#section-7">第7章 总结与展望</a>
+      <ol>
+        <li>7.1 结论与本期成果</li>
+        <li>7.2 后续阶段展望</li>
+      </ol>
+    </li>
+    <li><a href="#section-8">参考文献</a></li>
+    <li><a href="#section-9">致谢</a></li>
+    <li><a href="#section-10">附录</a></li>
+  </ol>
+</nav>
+</section>
+
+<section role="body">
+
+  <p class="front-title" style="text-align:center;text-indent:0;">主要符号表</p>
+  <table>
+    <caption>主要符号与缩略语表</caption>
+    <colgroup><col width="28%"><col width="34%"><col width="38%"></colgroup>
+    <thead><tr><th>符号/缩略语</th><th>含义</th><th>首次出现章节</th></tr></thead>
+    <tbody>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+
+  <h1 id="section-1" style="text-align:center;text-indent:0;page-break-before:always;">第1章 项目需求与总体设计</h1>
+
+  <h2 style="text-align:left;text-indent:0;">1.1 课程设计目的与任务</h2>
+  <p style="text-indent:2em;">【待填：正文。写清进阶式综合项目三阶段划分、本学期实际任务为课程发布的九个挑战性问题、毕业要求指标点，以及任务书表述与实际课程内容的说明】</p>
+
+  <h2 style="text-align:left;text-indent:0;">1.2 需求分析与建模</h2>
+  <p style="text-indent:2em;">【待填：正文。给出详细的功能需求定义与非功能约束，用用例图、系统结构图、数据流图、状态图建模，并填写下表需求规格表】</p>
+  <table>
+    <caption>表1-1 需求规格表</caption>
+    <colgroup><col width="14%"><col width="16%"><col width="40%"><col width="30%"></colgroup>
+    <thead><tr><th>编号</th><th>对应挑战</th><th>需求定义</th><th>验证方式</th></tr></thead>
+    <tbody>
+      <tr><td>R-01</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+  <p class="caption" style="text-align:center;text-indent:0;">图1-1 【待填：图名】</p>
+
+  <h2 style="text-align:left;text-indent:0;">1.3 复杂工程问题归纳</h2>
+  <p style="text-indent:2em;">【待填：正文。归纳需多方案择优的复杂工程问题】</p>
+
+  <h2 style="text-align:left;text-indent:0;">1.4 总体结构设计</h2>
+  <p style="text-indent:2em;">【待填：正文。给出硬件总体框图、裸机分层架构、模块划分与接口定义、开发环境与工具链，并填写下表】</p>
+  <table>
+    <caption>表1-2 引脚/定时器资源分配表</caption>
+    <colgroup><col width="20%"><col width="20%"><col width="30%"><col width="30%"></colgroup>
+    <thead><tr><th>外设/模块</th><th>引脚/定时器</th><th>配置</th><th>对应代码节</th></tr></thead>
+    <tbody>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+  <p class="caption" style="text-align:center;text-indent:0;">图1-2 【待填：图名】</p>
+
+  <h2 style="text-align:left;text-indent:0;">1.5 实施方案与可行性研究</h2>
+  <p style="text-indent:2em;">【待填：正文。针对每个关键问题列出多种候选方案，经对比给出最优方案、原因与预测结果，写明文献依据以及技术、资源与进度可行性】</p>
+  <table>
+    <caption>表1-3 多方案对比择优表</caption>
+    <colgroup><col width="22%"><col width="26%"><col width="26%"><col width="26%"></colgroup>
+    <thead><tr><th>问题</th><th>候选方案A</th><th>候选方案B</th><th>择优结论与预测结果</th></tr></thead>
+    <tbody>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+
+  <h1 id="section-2" style="text-align:center;text-indent:0;page-break-before:always;">第2章 硬件子系统设计与实现</h1>
+
+  <h2 style="text-align:left;text-indent:0;">2.1 硬件总体与模块划分</h2>
+  <p style="text-indent:2em;">【待填：正文。写清硬件总体构成、各模块功能与接口关系】</p>
+
+  <h2 style="text-align:left;text-indent:0;">2.2 STM32硬件原理图设计</h2>
+  <p style="text-indent:2em;">【待填：正文。写清元件选型依据、电源/晶振/复位/下载接口、网络标号与ERC检查，引用数据手册并标注文献序号】</p>
+  <p class="caption" style="text-align:center;text-indent:0;">图2-1 【待填：STM32硬件原理图】</p>
+
+  <h2 style="text-align:left;text-indent:0;">2.3 STM32硬件PCB图设计</h2>
+  <p style="text-indent:2em;">【待填：正文。写清布局布线、线宽/间距、覆铜、DRC报告、打样与焊接，以及网表一致性】</p>
+  <p class="caption" style="text-align:center;text-indent:0;">图2-2 【待填：STM32硬件PCB图】</p>
+
+  <h2 style="text-align:left;text-indent:0;">2.4 四轴飞行器转接板原理图及PCB图设计与制作</h2>
+  <p style="text-indent:2em;">【待填：正文。写清转接板原理图、PCB图、引脚映射、模块接口定义、制作与装配、连通性测试，并填写下表】</p>
+  <table>
+    <caption>表2-1 转接板引脚映射表</caption>
+    <colgroup><col width="20%"><col width="20%"><col width="30%"><col width="30%"></colgroup>
+    <thead><tr><th>转接板端口</th><th>STM32引脚</th><th>连接模块</th><th>软件配置位置</th></tr></thead>
+    <tbody>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+  <p class="caption" style="text-align:center;text-indent:0;">图2-3 【待填：转接板原理图】</p>
+  <p class="caption" style="text-align:center;text-indent:0;">图2-4 【待填：转接板PCB图及实物照】</p>
+
+  <h2 style="text-align:left;text-indent:0;">2.5 接收机接口与信号定义</h2>
+  <p style="text-indent:2em;">【待填：正文。写清接收机接口、信号电平与引脚定义、PWM信号参数】</p>
+
+  <h2 style="text-align:left;text-indent:0;">2.6 硬件实现困难与解决</h2>
+  <p style="text-indent:2em;">【待填：正文。写清具体技术故障排除过程，引用数据手册并标注文献序号】</p>
+
+  <h1 id="section-3" style="text-align:center;text-indent:0;page-break-before:always;">第3章 软件子系统设计与实现</h1>
+
+  <h2 style="text-align:left;text-indent:0;">3.1 软件总体设计与裸机架构</h2>
+  <p style="text-indent:2em;">【待填：正文。写清裸机架构、寄存器/标准库配置、主循环与中断、模块划分与数据结构、调度流程】</p>
+  <p class="caption" style="text-align:center;text-indent:0;">图3-1 【待填：软件分层架构图或主调度流程图】</p>
+
+  <h2 style="text-align:left;text-indent:0;">3.2 三大模块裸机驱动实现</h2>
+  <p style="text-indent:2em;">【待填：正文。概述三大模块的裸机驱动总体实现思路、公共配置与模块间接口】</p>
+
+  <h3 style="text-align:left;text-indent:0;">3.2.1 GY-86姿态传感器裸机驱动</h3>
+  <p style="text-indent:2em;">【待填：正文。写清IIC时序、初始化与寄存器配置、原始读数读取与解析、实测数据，以及引脚映射一致性说明】</p>
+  <table>
+    <caption>代码3-1 【待填：代码名】</caption>
+    <colgroup><col width="100%"></colgroup>
+    <thead><tr><th>代码</th></tr></thead>
+    <tbody><tr><td><p class="code" style="text-indent:0;">【待填：代码】</p></td></tr></tbody>
+  </table>
+
+  <h3 style="text-align:left;text-indent:0;">3.2.2 蓝牙模块裸机驱动</h3>
+  <p style="text-indent:2em;">【待填：正文。写清USART配置、AT指令或数据帧定义、收发中断与串口日志】</p>
+  <table>
+    <caption>代码3-2 【待填：代码名】</caption>
+    <colgroup><col width="100%"></colgroup>
+    <thead><tr><th>代码</th></tr></thead>
+    <tbody><tr><td><p class="code" style="text-indent:0;">【待填：代码】</p></td></tr></tbody>
+  </table>
+
+  <h3 style="text-align:left;text-indent:0;">3.2.3 电机裸机驱动</h3>
+  <p style="text-indent:2em;">【待填：正文。写清定时器PWM配置、占空比与转速映射、实测波形与参数计算】</p>
+  <table>
+    <caption>代码3-3 【待填：代码名】</caption>
+    <colgroup><col width="100%"></colgroup>
+    <thead><tr><th>代码</th></tr></thead>
+    <tbody><tr><td><p class="code" style="text-indent:0;">【待填：代码】</p></td></tr></tbody>
+  </table>
+
+  <h2 style="text-align:left;text-indent:0;">3.3 接收机命令的接收与解析</h2>
+  <p style="text-indent:2em;">【待填：正文。写清接收机PWM输入捕获、命令帧定义、解析状态机与异常处理】</p>
+  <p class="caption" style="text-align:center;text-indent:0;">图3-2 【待填：PWM捕获波形图或命令解析状态机图】</p>
+
+  <h2 style="text-align:left;text-indent:0;">3.4 启动硬件子系统</h2>
+  <p style="text-indent:2em;">【待填：正文。写清上电启动流程、初始化序列、各模块自检结果】</p>
+
+  <h2 style="text-align:left;text-indent:0;">3.5 在自研硬件上实现裸机软件集成</h2>
+  <p style="text-indent:2em;">【待填：正文。写清主调度与各模块程序集成、集成版本管理、软硬一致性校核、全模块联调记录】</p>
+  <table>
+    <caption>代码3-4 【待填：代码名】</caption>
+    <colgroup><col width="100%"></colgroup>
+    <thead><tr><th>代码</th></tr></thead>
+    <tbody><tr><td><p class="code" style="text-indent:0;">【待填：代码】</p></td></tr></tbody>
+  </table>
+
+  <h2 style="text-align:left;text-indent:0;">3.6 验证与测试</h2>
+  <p style="text-indent:2em;">【待填：正文。写清测试工具、测试过程、测试用例与结果、需求与测试追溯关系】</p>
+  <table>
+    <caption>表3-1 测试用例与结果表</caption>
+    <colgroup><col width="14%"><col width="22%"><col width="32%"><col width="32%"></colgroup>
+    <thead><tr><th>用例编号</th><th>对应需求/挑战</th><th>测试步骤与预期</th><th>实测结果与结论</th></tr></thead>
+    <tbody>
+      <tr><td>T-01</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <caption>表3-2 需求—测试追溯矩阵</caption>
+    <colgroup><col width="25%"><col width="25%"><col width="25%"><col width="25%"></colgroup>
+    <thead><tr><th>需求编号</th><th>设计位置</th><th>实现位置</th><th>测试用例</th></tr></thead>
+    <tbody>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+
+  <h1 id="section-4" style="text-align:center;text-indent:0;page-break-before:always;">第4章 存在的主要问题与解决方案</h1>
+
+  <h2 style="text-align:left;text-indent:0;">4.1 存在的主要问题</h2>
+  <p style="text-indent:2em;">【待填：正文。按硬件、驱动、接口、集成、进度协作分类客观归纳主要问题】</p>
+
+  <h2 style="text-align:left;text-indent:0;">4.2 解决方案与文献依据</h2>
+  <p style="text-indent:2em;">【待填：正文。每个问题给出不少于两种候选方案、文献依据、对比择优理由与实测回证，正文标注文献序号】</p>
+
+  <h2 style="text-align:left;text-indent:0;">4.3 遗留问题与后续阶段设想</h2>
+  <p style="text-indent:2em;">【待填：正文。写清遗留问题与后续阶段改进设想】</p>
+
+  <h1 id="section-5" style="text-align:center;text-indent:0;page-break-before:always;">第5章 执行情况与完成度</h1>
+
+  <h2 style="text-align:left;text-indent:0;">5.1 执行时间线与里程碑</h2>
+  <p style="text-indent:2em;">【待填：正文。写清指导记录、中期检查、初稿、联调、答辩准备等节点】</p>
+
+  <h2 style="text-align:left;text-indent:0;">5.2 任务完成度对照</h2>
+  <p style="text-indent:2em;">【待填：正文。按九个挑战点逐条对照任务要求与完成情况，并填写下表】</p>
+  <table>
+    <caption>表5-1 任务完成度对照表</caption>
+    <colgroup><col width="16%"><col width="34%"><col width="30%"><col width="20%"></colgroup>
+    <thead><tr><th>挑战</th><th>任务要求</th><th>完成情况与证据位置</th><th>完成度</th></tr></thead>
+    <tbody>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="text-align:left;text-indent:0;">5.3 工作量与成果清单</h2>
+  <p style="text-indent:2em;">【待填：正文。写清代码量、图纸、实物与PCB、图表数量、演示视频清单】</p>
+
+  <h1 id="section-6" style="text-align:center;text-indent:0;page-break-before:always;">第6章 分工协作与交流情况</h1>
+
+  <h2 style="text-align:left;text-indent:0;">6.1 分工矩阵</h2>
+  <p style="text-indent:2em;">【待填：正文。填写四人技术职责、承担章节与审校对象矩阵】</p>
+
+  <h2 style="text-align:left;text-indent:0;">6.2 协作机制与指导记录</h2>
+  <p style="text-indent:2em;">【待填：正文。写清单一主文件与版本管理、例会与交叉审校留痕、指导记录在线填写与确认】</p>
+
+  <h2 style="text-align:left;text-indent:0;">6.3 每人独立完成的工作说明</h2>
+  <p style="text-indent:2em;">【待填：正文。逐人写明独占的技术产出与独立完成的工作，与成绩考核表"组内贡献互评—承担的主要工作"一致】</p>
+
+  <h2 style="text-align:left;text-indent:0;">6.4 交流与组内互评</h2>
+  <p style="text-indent:2em;">【待填：正文。写清交流成效、意见采纳情况、互评结果与签字情况】</p>
+
+  <h1 id="section-7" style="text-align:center;text-indent:0;page-break-before:always;">第7章 总结与展望</h1>
+
+  <h2 style="text-align:left;text-indent:0;">7.1 结论与本期成果</h2>
+  <p style="text-indent:2em;">【待填：正文。结论先行，概述本期完成的工作、技术水平与主要成果】</p>
+
+  <h2 style="text-align:left;text-indent:0;">7.2 后续阶段展望</h2>
+  <p style="text-indent:2em;">【待填：正文。呼应进阶式三阶段与遗留问题】</p>
+
+  <h1 id="section-8" style="text-align:center;text-indent:0;page-break-before:always;">参考文献</h1>
+  <p style="text-indent:0;">[1] 【待填：按 GBT7714-2005 顺序编码制著录、且在正文中被引用过的文献条目】</p>
+  <p style="text-indent:0;">[2] 【待填：文献条目】</p>
+  <p style="text-indent:0;">[3] 【待填：文献条目】</p>
+
+  <h1 id="section-9" style="text-align:center;text-indent:0;page-break-before:always;">致谢</h1>
+  <p style="text-indent:2em;">【待填：致谢正文，限200字以内，对象限于对完成报告有较大帮助的团体和人士】</p>
+
+  <h1 id="section-10" style="text-align:center;text-indent:0;page-break-before:always;">附录</h1>
+  <p style="text-indent:2em;">【待填：正文内不便列出的冗长推导、辅助性工具或表格、重复性数据图表、计算程序和说明等】</p>
+</section>
+
+</body>
+</html>

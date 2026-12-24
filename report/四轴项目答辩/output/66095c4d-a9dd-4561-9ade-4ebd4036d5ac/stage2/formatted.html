@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<title>进阶式挑战性综合项目I总结报告骨架</title>
+<style>
+:root {
+  --ff-body: "SimSun", "宋体", serif;
+  --ff-heading: "SimHei", "黑体", sans-serif;
+  --ff-mono: "Consolas", monospace;
+  --ff-num: "Times New Roman", serif;
+  --fs-page: 9pt;
+  --fs-body: 12pt;
+  --fs-h1: 15pt;
+  --fs-h2: 14pt;
+  --fs-h3: 12pt;
+  --fs-small: 10.5pt;
+  --fs-cover-title: 22pt;
+  --lh-body: 20pt;
+  --lh-code: 12pt;
+  --fw-bold: 700;
+  --fw-normal: 400;
+  --color-primary: #212121;
+  --color-text: #000000;
+  --color-muted: #555555;
+  --color-border: #999999;
+  --color-hint-bg: #F2F2F2;
+  --spacing-paragraph: 0.5em;
+  --spacing-section: 1.5em;
+  --margin-page: 3.5cm 3cm;
+  --page-content-width: 15cm;
+}
+@page {
+  margin: 3.5cm 3cm;
+  @top-center { content: "信软学院进阶式挑战性综合项目I报告"; font-family: var(--ff-body); font-size: var(--fs-small); }
+  @bottom-center { content: counter(page); font-family: var(--ff-num); font-size: var(--fs-page); }
+}
+@page cover {
+  margin: 3.5cm 3cm;
+  @top-center { content: none; }
+  @bottom-center { content: none; }
+}
+body { max-width: var(--page-content-width); margin-left: auto; margin-right: auto; }
+p { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-indent: 2em; text-align: justify; margin-bottom: var(--spacing-paragraph); }
+h1 { font-family: var(--ff-heading); font-size: var(--fs-h1); font-weight: var(--fw-bold); color: var(--color-primary); text-align: center; text-indent: 0; line-height: var(--lh-body); margin-top: var(--spacing-section); margin-bottom: var(--spacing-section); }
+h2 { font-family: var(--ff-heading); font-size: var(--fs-h2); font-weight: var(--fw-bold); color: var(--color-primary); text-align: left; text-indent: 0; line-height: var(--lh-body); margin-top: var(--spacing-section); margin-bottom: var(--spacing-paragraph); }
+h3 { font-family: var(--ff-heading); font-size: var(--fs-h3); font-weight: var(--fw-bold); color: var(--color-primary); text-align: left; text-indent: 0; line-height: var(--lh-body); margin-top: var(--spacing-paragraph); margin-bottom: var(--spacing-paragraph); }
+.front-title { font-family: var(--ff-heading); font-size: var(--fs-h1); font-weight: var(--fw-bold); color: var(--color-primary); text-align: center; text-indent: 0; line-height: var(--lh-body); margin-top: var(--spacing-section); margin-bottom: var(--spacing-section); }
+.cover-title { font-family: var(--ff-heading); font-size: var(--fs-cover-title); font-weight: var(--fw-bold); color: var(--color-primary); text-align: center; text-indent: 0; line-height: var(--lh-body); margin-top: var(--spacing-section); margin-bottom: var(--spacing-section); }
+.cover-line { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-align: center; text-indent: 0; margin-bottom: var(--spacing-paragraph); }
+.cover-field { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-align: left; text-indent: 0; margin-bottom: var(--spacing-paragraph); }
+.hint { font-family: var(--ff-body); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-muted); text-indent: 0; text-align: left; background-color: var(--color-hint-bg); margin-bottom: var(--spacing-paragraph); }
+.caption { font-family: var(--ff-body); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text); text-align: center; text-indent: 0; margin-bottom: var(--spacing-paragraph); }
+.toc-title { font-family: var(--ff-heading); font-size: var(--fs-h1); font-weight: var(--fw-bold); color: var(--color-primary); text-align: center; text-indent: 0; line-height: var(--lh-body); margin-bottom: var(--spacing-section); }
+.toc-list, .toc-list ol, .toc-list ul { list-style: none; }
+.toc-list li, .toc-list ol li { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); text-indent: 0; }
+.toc-list a { color: var(--color-text); }
+table { width: 100%; border-collapse: collapse; margin-bottom: var(--spacing-paragraph); }
+caption { font-family: var(--ff-body); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text); text-align: center; text-indent: 0; margin-bottom: var(--spacing-paragraph); }
+th { font-family: var(--ff-heading); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text); text-align: left; text-indent: 0; border: 1px solid var(--color-border); }
+td { font-family: var(--ff-body); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text); text-align: left; text-indent: 0; border: 1px solid var(--color-border); }
+td p { font-family: var(--ff-body); font-size: var(--fs-small); line-height: var(--lh-body); color: var(--color-text); text-indent: 0; text-align: left; }
+.code { font-family: var(--ff-mono); font-size: var(--fs-small); line-height: var(--lh-code); color: var(--color-text); text-indent: 0; text-align: left; }
+</style>
+</head>
+<body>
+
+<section role="cover">
+  <p class="cover-line" style="text-align:center;text-indent:0;">信息与软件工程学院</p>
+  <p class="cover-title" style="text-align:center;text-indent:0;">综合项目I总结报告</p>
+  <p class="cover-line" style="text-align:center;text-indent:0;">（报告骨架 · 待填充）</p>
+  <p class="cover-field" style="text-align:left;text-indent:0;">课程名称：【待填：教务系统选课名称】</p>
+  <p class="cover-field" style="text-align:left;text-indent:0;">所在系别：【待填：如 软件工程（嵌入式系统）】</p>
+  <p class="cover-field" style="text-align:left;text-indent:0;">学　　期：【待填：2026-2027-1】</p>
+  <p class="cover-field" style="text-align:left;text-indent:0;">课题名称：【待填：以指导教师发布的任务书中课题名称为准，不得简写】</p>
+  <p class="cover-field" style="text-align:left;text-indent:0;">指导教师：【待填：以实际指导教师署名】</p>
+  <p class="cover-field" style="text-align:left;text-indent:0;">学生信息：</p>
+  <table>
+    <caption>表0-1 学生信息表</caption>
+    <colgroup><col width="16%"><col width="42%"><col width="42%"></colgroup>
+    <thead><tr><th>序号</th><th>学号</th><th>姓名</th></tr></thead>
+    <tbody>
+      <tr><td>1（组长）</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>2</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>3</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>4</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+  <p class="hint" style="text-indent:0;">【骨架说明】本页字段按管理办法6.1与总封面模板填写；封面由实验中心统一提供浅绿色硬质封面，本骨架仅作占位。课题名称须与任务书一字不差。</p>
+</section>
+
+<section role="cover">
+<nav class="doc-toc" aria-label="文档目录">
+  <p class="toc-title" style="text-align:center;text-indent:0;">目 录</p>
+  <ol class="toc-list">
+    <li><a href="#section-1">第1章 项目需求与总体设计</a>
+      <ol>
+        <li>1.1 课程设计目的与任务</li>
+        <li>1.2 需求分析与建模</li>
+        <li>1.3 复杂工程问题归纳</li>
+        <li>1.4 总体结构设计</li>
+        <li>1.5 实施方案与可行性研究</li>
+      </ol>
+    </li>
+    <li><a href="#section-2">第2章 硬件子系统设计与实现</a>
+      <ol>
+        <li>2.1 硬件总体与模块划分</li>
+        <li>2.2 STM32硬件原理图设计（挑战2）</li>
+        <li>2.3 STM32硬件PCB图设计（挑战3）</li>
+        <li>2.4 四轴飞行器转接板原理图及PCB图设计与制作（挑战7）</li>
+        <li>2.5 接收机接口与信号定义</li>
+        <li>2.6 硬件实现困难与解决</li>
+      </ol>
+    </li>
+    <li><a href="#section-3">第3章 软件子系统设计与实现</a>
+      <ol>
+        <li>3.1 软件总体设计与裸机架构</li>
+        <li>3.2 三大模块裸机驱动实现</li>
+        <li>3.3 接收机命令的接收与解析（挑战8）</li>
+        <li>3.4 启动硬件子系统（挑战9）</li>
+        <li>3.5 在自研硬件上实现裸机软件集成（挑战10）</li>
+        <li>3.6 验证与测试</li>
+      </ol>
+    </li>
+    <li><a href="#section-4">第4章 存在的主要问题与解决方案</a>
+      <ol>
+        <li>4.1 存在的主要问题</li>
+        <li>4.2 解决方案与文献依据</li>
+        <li>4.3 遗留问题与后续阶段设想</li>
+      </ol>
+    </li>
+    <li><a href="#section-5">第5章 执行情况与完成度</a>
+      <ol>
+        <li>5.1 执行时间线与里程碑</li>
+        <li>5.2 九个挑战点完成度对照</li>
+        <li>5.3 工作量与成果清单</li>
+      </ol>
+    </li>
+    <li><a href="#section-6">第6章 分工协作与交流情况</a>
+      <ol>
+        <li>6.1 分工矩阵</li>
+        <li>6.2 协作机制与指导记录</li>
+        <li>6.3 每人独立完成的工作说明</li>
+        <li>6.4 交流与组内互评</li>
+      </ol>
+    </li>
+    <li><a href="#section-7">第7章 总结与展望</a>
+      <ol>
+        <li>7.1 结论与本期成果</li>
+        <li>7.2 后续阶段展望</li>
+      </ol>
+    </li>
+    <li><a href="#section-8">参考文献</a></li>
+    <li><a href="#section-9">致谢</a></li>
+    <li><a href="#section-10">附录</a>
+      <ol>
+        <li>附录A 骨架使用说明与篇幅规划</li>
+        <li>附录B 九个挑战点—章节—证据—负责人映射</li>
+        <li>附录C 分工与交叉审校安排</li>
+        <li>附录D 编写与格式规范</li>
+        <li>附录E 装订顺序与提交清单</li>
+      </ol>
+    </li>
+  </ol>
+</nav>
+</section>
+
+<section role="body" data-page-restart="1">
+
+  <p class="front-title" style="text-align:center;text-indent:0;">摘 要</p>
+  <p style="text-indent:2em;">【待填：摘要正文，150～200字。内容应包括课题设计意义、完成的主要工作、形成的重要结论；语言精炼，突出主要成果及创新性。】</p>
+  <p style="text-indent:0;">关键词：【待填：3～5个，从正文或标题中挑选能表达报告主要内容的词语，以逗号分隔】</p>
+  <p class="hint" style="text-indent:0;">【骨架说明】摘要页页眉打印"摘要"，目录页页眉打印"目录"；摘要到正文之前页码用罗马数字，正文第1页起用阿拉伯数字连续编排。摘要、主要符号表等前置部分不列入目录。</p>
+
+  <p class="front-title" style="text-align:center;text-indent:0;">主要符号表</p>
+  <p class="hint" style="text-indent:0;">【骨架说明】报告使用较多物理量符号、缩略词、专门计量单位或自定义术语时编写本表；数量不多可不设，在正文首次出现时说明即可。嵌入式方向建议至少收录：IIC、USART、PWM、GPIO、GY-86、AD、Keil、PCB、DRC、ERC 等。</p>
+  <table>
+    <caption>表0-2 主要符号与缩略语表（示例）</caption>
+    <colgroup><col width="28%"><col width="34%"><col width="38%"></colgroup>
+    <thead><tr><th>符号/缩略语</th><th>含义</th><th>首次出现章节</th></tr></thead>
+    <tbody>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+
+  <h1 id="section-1" style="text-align:center;text-indent:0;">第1章 项目需求与总体设计</h1>
+  <p class="hint" style="text-indent:0;">【本章规划】6页（项目需求3页 + 总体2～3页）；主笔 A（1.1/1.4/1.5）、B（1.2/1.3）。对应模板 1.1/1.2/1.3，评分项"需求分析、建模与复杂工程问题归纳0.15"与"实施方案与可行性研究0.30"。</p>
+
+  <h2 style="text-align:left;text-indent:0;">1.1 课程设计目的与任务</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约0.5页·主笔A】写清进阶式综合项目三阶段划分（I 机电一体子系统 / II 运行支撑软件子系统 / III 稳定飞行）、本学期实际任务为课程发布的九个挑战性问题（挑战2～10）、毕业要求指标点 GR2.2/GR2.3 与 GR3.1（弱支撑）、任务书表述与实际课程内容的说明一句。【待填：指导教师最终分组名单、任务书版本确认结论】</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h2 style="text-align:left;text-indent:0;">1.2 需求分析与建模</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·3页·主笔B·老师板书"项目需求3页"】把九个挑战点转成功能需求：STM32硬件原理图与PCB图设计、转接板原理图及PCB图设计与制作、裸机驱动GY-86/蓝牙/电机、接收机命令接收与解析、启动硬件子系统、在自研硬件上实现裸机软件集成；给出详细需求定义与非功能约束（引脚/定时器资源、供电、实时性、可调试性）；用软件工程工具建模（用例图、系统结构图、数据流图、状态图）并给出需求规格表。需求须可测、可追溯至3.6测试用例与5.2完成度表。</p>
+  <p class="caption" style="text-align:center;text-indent:0;">表1-1 需求规格表（示例）</p>
+  <table>
+    <caption>表1-1 需求规格表</caption>
+    <colgroup><col width="14%"><col width="16%"><col width="40%"><col width="30%"></colgroup>
+    <thead><tr><th>编号</th><th>对应挑战</th><th>需求定义</th><th>验证方式</th></tr></thead>
+    <tbody>
+      <tr><td>R-01</td><td>挑战2</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+  <p class="caption" style="text-align:center;text-indent:0;">图1-1 【待填：图名，如"系统用例图"】</p>
+
+  <h2 style="text-align:left;text-indent:0;">1.3 复杂工程问题归纳</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约0.5页·主笔B】从需求中归纳需多方案择优的复杂工程问题：硬件IIC与软件模拟IIC、蓝牙与WIFI、PWM输入捕获与外部中断计数、定时器PWM与软件模拟、轮询与中断驱动、软硬接口一致性等；每个问题在1.5给总表，在2.x/3.x技术节与第4章展开择优论证。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h2 style="text-align:left;text-indent:0;">1.4 总体结构设计</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约1.5页·主笔A·老师板书"总体2～3页"】硬件总体框图、裸机分层架构（驱动层/模块层/应用层/主循环）、模块划分与接口定义、引脚/定时器资源分配表、开发环境与工具链（Keil MDK、AD）。工具链仅作背景一句带过，不写点灯。本节的引脚/定时器分配表是 2.4 转接板引脚映射表与 3.2 初始化代码的上游交付物。</p>
+  <p class="caption" style="text-align:center;text-indent:0;">表1-2 引脚/定时器资源分配表（示例）</p>
+  <table>
+    <caption>表1-2 引脚/定时器资源分配表</caption>
+    <colgroup><col width="20%"><col width="20%"><col width="30%"><col width="30%"></colgroup>
+    <thead><tr><th>外设/模块</th><th>引脚/定时器</th><th>配置</th><th>对应代码节</th></tr></thead>
+    <tbody>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+  <p class="caption" style="text-align:center;text-indent:0;">图1-2 【待填：图名，如"硬件总体框图"】</p>
+
+  <h2 style="text-align:left;text-indent:0;">1.5 实施方案与可行性研究</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约0.5页·主笔A】给出多方案对比总表与择优结论：针对一个问题找到多种可选择方案，经对比找出最优方案并阐述原因和预测结果（GR2.2），通过文献分析展现寻求可替代方案的能力（GR2.3）；写明技术、资源与进度可行性。详细对比分散到2.x/3.x各技术节与第4章，共同覆盖评分0.30+0.30，并支撑答辩"现场论证（是否对多种方案择优）0.25"。</p>
+  <p class="caption" style="text-align:center;text-indent:0;">表1-3 多方案对比择优表（示例）</p>
+  <table>
+    <caption>表1-3 多方案对比择优表</caption>
+    <colgroup><col width="22%"><col width="26%"><col width="26%"><col width="26%"></colgroup>
+    <thead><tr><th>问题</th><th>候选方案A</th><th>候选方案B</th><th>择优结论与预测结果</th></tr></thead>
+    <tbody>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+
+  <h1 id="section-2" style="text-align:center;text-indent:0;page-break-before:always;">第2章 硬件子系统设计与实现</h1>
+  <p class="hint" style="text-indent:0;">【本章规划】7页＝设计主体20页的35%；主笔 A（组长，硬件/PCB主责），对应挑战2、3、7及挑战8硬件接口侧。本章以AD图纸、实物照、引脚表为主，代码极少。对应学长目录第三章"硬件子系统设计"与第四章"硬件子系统实现"。</p>
+
+  <h2 style="text-align:left;text-indent:0;">2.1 硬件总体与模块划分</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约0.5页·主笔A】硬件总体构成、各模块（STM32主控、GY-86、蓝牙、电机与电调、接收机、电源、转接板）功能与接口关系，引出后续各节。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h2 style="text-align:left;text-indent:0;">2.2 STM32硬件原理图设计（挑战2）</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约1.5页·主笔A】应用AD设计STM32硬件原理图：元件选型依据、电源/晶振/复位/下载接口、网络标号与ERC检查；引用数据手册并标注文献序号。图题按"图2-x"分章编号，表题按"表2-x"。</p>
+  <p class="caption" style="text-align:center;text-indent:0;">图2-1 【待填：STM32硬件原理图】</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h2 style="text-align:left;text-indent:0;">2.3 STM32硬件PCB图设计（挑战3）</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约1.5页·主笔A】应用AD设计STM32硬件PCB图：布局布线、线宽/间距、覆铜、DRC报告、打样与焊接实物照；说明与原理图的网表一致性。</p>
+  <p class="caption" style="text-align:center;text-indent:0;">图2-2 【待填：STM32硬件PCB图】</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h2 style="text-align:left;text-indent:0;">2.4 四轴飞行器转接板原理图及PCB图设计与制作（挑战7）</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约2.5页·主笔A·本章核心】转接板原理图、PCB图、引脚映射表、模块接口定义、制作与装配、连通性测试（万用表/示波器）、实物照片。本节引脚映射表是 3.2 各模块初始化代码与 3.5 集成的上游依据，必须与之互相引用，构成"在自己设计的硬件系统上"的实证闭环。</p>
+  <p class="caption" style="text-align:center;text-indent:0;">表2-1 转接板引脚映射表（示例）</p>
+  <table>
+    <caption>表2-1 转接板引脚映射表</caption>
+    <colgroup><col width="20%"><col width="20%"><col width="30%"><col width="30%"></colgroup>
+    <thead><tr><th>转接板端口</th><th>STM32引脚</th><th>连接模块</th><th>软件配置位置</th></tr></thead>
+    <tbody>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+  <p class="caption" style="text-align:center;text-indent:0;">图2-3 【待填：转接板原理图】</p>
+  <p class="caption" style="text-align:center;text-indent:0;">图2-4 【待填：转接板PCB图及实物照】</p>
+
+  <h2 style="text-align:left;text-indent:0;">2.5 接收机接口与信号定义</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约0.5页·主笔A】挑战8硬件侧：接收机接口、信号电平与引脚定义、PWM信号参数（周期/脉宽范围），为3.3的解析代码铺垫。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h2 style="text-align:left;text-indent:0;">2.6 硬件实现困难与解决</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约0.5页·主笔A】只写具体技术故障排除（虚焊、电平不匹配、供电不足、接口冲突等），引用数据手册并标注文献序号；工程层面的问题归纳与多方案择优放第4章，避免重复。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h1 id="section-3" style="text-align:center;text-indent:0;page-break-before:always;">第3章 软件子系统设计与实现</h1>
+  <p class="hint" style="text-indent:0;">【本章规划】13页＝设计主体20页的65%；主笔 C（3.1/3.2.3/3.6）、B（3.2.1/3.3）、D（3.2.2/3.5）、A（3.4牵头人已改为C，见下）。老师板书要求软件部分必须含"实现（代码）"与"验证"：本章代码正文约8页（3.2/3.3/3.5），验证约2页（3.6）加3.4自检与各节波形证据。对应学长目录第四章"实现"与第五章"测试"。</p>
+
+  <h2 style="text-align:left;text-indent:0;">3.1 软件总体设计与裸机架构</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约1页·主笔C】裸机（无OS）架构：寄存器/标准库直接配置、主循环+中断、模块划分与数据结构、调度流程；与II阶段"运行支撑软件子系统"划清界限。可一句带过Keil MDK工具链与裸机开发流程（任务书知识点），不写点灯、不列为成果。</p>
+  <p class="caption" style="text-align:center;text-indent:0;">图3-1 【待填：软件分层架构图/主调度流程图】</p>
+
+  <h2 style="text-align:left;text-indent:0;">3.2 三大模块裸机驱动实现</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约6页，每节约2页】三段各由实际完成人主笔：3.2.1 GY-86（B）、3.2.2 蓝牙（D）、3.2.3 电机（C）。每段代码放在代码框（表格框）内，采用英文5号Consolas、中文5号宋体、单倍行距；每段代码均应有代码题（"代码3-x 名称"），代码题要求同表题；正文须先有"如代码3-x所示"提示，后有说明。引用1.4资源分配表与2.4引脚映射表，给出寄存器/参数计算与实测波形。</p>
+
+  <h3 style="text-align:left;text-indent:0;">3.2.1 GY-86姿态传感器裸机驱动（挑战4）</h3>
+  <p class="hint" style="text-indent:0;">【写作提示·主笔B】IIC时序、初始化与寄存器配置、原始读数读取与解析、实测数据；与2.4引脚映射表一致性说明。</p>
+  <table>
+    <caption>代码3-1 【待填：代码名，如"GY-86 IIC初始化"】</caption>
+    <colgroup><col width="100%"></colgroup>
+    <thead><tr><th>代码</th></tr></thead>
+    <tbody><tr><td><p class="code" style="text-indent:0;">【待填：代码，置于代码框内，英文5号Consolas、单倍行距】</p></td></tr></tbody>
+  </table>
+
+  <h3 style="text-align:left;text-indent:0;">3.2.2 蓝牙模块裸机驱动（挑战5）</h3>
+  <p class="hint" style="text-indent:0;">【写作提示·主笔D】USART配置、AT指令/数据帧定义、收发中断与串口日志；与3.3命令解析、3.5集成衔接。</p>
+  <table>
+    <caption>代码3-2 【待填：代码名，如"蓝牙USART初始化与接收中断"】</caption>
+    <colgroup><col width="100%"></colgroup>
+    <thead><tr><th>代码</th></tr></thead>
+    <tbody><tr><td><p class="code" style="text-indent:0;">【待填：代码】</p></td></tr></tbody>
+  </table>
+
+  <h3 style="text-align:left;text-indent:0;">3.2.3 电机裸机驱动（挑战6）</h3>
+  <p class="hint" style="text-indent:0;">【写作提示·主笔C】定时器PWM配置、占空比—转速映射、实测波形与参数计算；电调/供电条件引用A的硬件说明。</p>
+  <table>
+    <caption>代码3-3 【待填：代码名，如"定时器PWM输出与占空比映射"】</caption>
+    <colgroup><col width="100%"></colgroup>
+    <thead><tr><th>代码</th></tr></thead>
+    <tbody><tr><td><p class="code" style="text-indent:0;">【待填：代码】</p></td></tr></tbody>
+  </table>
+
+  <h2 style="text-align:left;text-indent:0;">3.3 接收机命令的接收与解析（挑战8）</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约1.5页·主笔B+D】接收机PWM输入捕获、命令帧定义、解析状态机与异常处理；硬件侧引用2.5，测试用例由C在3.6覆盖；A提供接口一致性审校。</p>
+  <p class="caption" style="text-align:center;text-indent:0;">图3-2 【待填：PWM捕获波形图/命令解析状态机图】</p>
+
+  <h2 style="text-align:left;text-indent:0;">3.4 启动硬件子系统（挑战9）</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约1页·唯一负责人C】上电启动流程、初始化序列、各模块自检结果。本节按用户要求由单人负责（C）；A提供硬件上电与供电条件说明，B/D提供GY-86、蓝牙模块自检数据作为输入，但章节责任人与答辩陈述人唯一为C。C同时主笔3.6验证，形成"启动自检→系统验证"的连贯链条。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h2 style="text-align:left;text-indent:0;">3.5 在自研硬件上实现裸机软件集成（挑战10）</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约1.5页·主笔A+D·压轴节】主调度与各模块程序集成、集成版本管理、软硬一致性校核（1.4资源分配表 ↔ 2.4引脚映射表 ↔ 3.2初始化代码 ↔ 本节主调度）、全模块联调记录。因集成由硬件设计者A本人与D共同完成，务必点明"在自己设计的硬件系统上"这一闭环，作为报告最强论证与答辩展示重点。</p>
+  <table>
+    <caption>代码3-4 【待填：代码名，如"主调度与模块集成"】</caption>
+    <colgroup><col width="100%"></colgroup>
+    <thead><tr><th>代码</th></tr></thead>
+    <tbody><tr><td><p class="code" style="text-indent:0;">【待填：代码】</p></td></tr></tbody>
+  </table>
+
+  <h2 style="text-align:left;text-indent:0;">3.6 验证与测试</h2>
+  <p class="hint" style="text-indent:0;">【写作提示·约2页·主笔C·老师板书"验证"】测试工具（Keil在线调试、示波器/逻辑分析仪、串口助手、万用表）、测试过程、测试用例与结果表、需求—测试追溯矩阵（回溯1.2需求规格表，前接5.2完成度表）。演示视频覆盖挑战6（电机）、8（遥控命令）、9（启动）、10（集成），可加GY-86/蓝牙实时数据展示；不含点灯。</p>
+  <p class="caption" style="text-align:center;text-indent:0;">表3-1 测试用例与结果表（示例）</p>
+  <table>
+    <caption>表3-1 测试用例与结果表</caption>
+    <colgroup><col width="14%"><col width="22%"><col width="32%"><col width="32%"></colgroup>
+    <thead><tr><th>用例编号</th><th>对应需求/挑战</th><th>测试步骤与预期</th><th>实测结果与结论</th></tr></thead>
+    <tbody>
+      <tr><td>T-01</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+  <p class="caption" style="text-align:center;text-indent:0;">表3-2 需求—测试追溯矩阵（示例）</p>
+  <table>
+    <caption>表3-2 需求—测试追溯矩阵</caption>
+    <colgroup><col width="25%"><col width="25%"><col width="25%"><col width="25%"></colgroup>
+    <thead><tr><th>需求编号</th><th>设计位置</th><th>实现位置</th><th>测试用例</th></tr></thead>
+    <tbody>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+
+  <h1 id="section-4" style="text-align:center;text-indent:0;page-break-before:always;">第4章 存在的主要问题与解决方案</h1>
+  <p class="hint" style="text-indent:0;">【本章规划】3页；主笔B；对应模板第二章、评分项0.30。本章写工程层面的归纳与择优，与2.6、3章各节内的具体故障排除分层，不重复。</p>
+
+  <h2 style="text-align:left;text-indent:0;">4.1 存在的主要问题</h2>
+  <p class="hint" style="text-indent:0;">【写作提示】按硬件/驱动/接口/集成/进度协作分类客观归纳主要问题，全组提供素材。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h2 style="text-align:left;text-indent:0;">4.2 解决方案与文献依据</h2>
+  <p class="hint" style="text-indent:0;">【写作提示】每个问题给≥2种候选方案、文献依据（数据手册/参考手册/应用笔记，正文标注[1][2]）、对比择优理由与实测回证；说明所取方案相对其他方案的优势（GR2.3）。此节与1.5共同支撑"实施方案与可行性研究0.30"及答辩"现场论证0.25"。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h2 style="text-align:left;text-indent:0;">4.3 遗留问题与后续阶段设想</h2>
+  <p class="hint" style="text-indent:0;">【写作提示】写清遗留问题与II（运行支撑软件子系统）、III（稳定飞行）阶段改进设想，体现进阶式与系统思维；不把后续阶段成果写成本学期成果。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h1 id="section-5" style="text-align:center;text-indent:0;page-break-before:always;">第5章 执行情况与完成度</h1>
+  <p class="hint" style="text-indent:0;">【本章规划】1.5页；主笔C；对应模板第三章、评分项0.15。</p>
+
+  <h2 style="text-align:left;text-indent:0;">5.1 执行时间线与里程碑</h2>
+  <p class="hint" style="text-indent:0;">【写作提示】含指导记录（≥8次/学期，由组长在线填写并经指导教师确认）、中期检查、初稿、联调、答辩准备等节点。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h2 style="text-align:left;text-indent:0;">5.2 九个挑战点完成度对照</h2>
+  <p class="hint" style="text-indent:0;">【写作提示】按挑战2～10逐条对照任务要求与完成情况；不列挑战1。回溯1.2需求规格表与3.6测试结果。</p>
+  <table>
+    <caption>表5-1 九个挑战点完成度对照表</caption>
+    <colgroup><col width="16%"><col width="34%"><col width="30%"><col width="20%"></colgroup>
+    <thead><tr><th>挑战</th><th>任务要求</th><th>完成情况与证据位置</th><th>完成度</th></tr></thead>
+    <tbody>
+      <tr><td>挑战2</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+      <tr><td>【待填：挑战3～10逐行】</td><td>【待填】</td><td>【待填】</td><td>【待填】</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="text-align:left;text-indent:0;">5.3 工作量与成果清单</h2>
+  <p class="hint" style="text-indent:0;">【写作提示】代码量、AD图纸、实物与PCB、图表数量、演示视频清单。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h1 id="section-6" style="text-align:center;text-indent:0;page-break-before:always;">第6章 分工协作与交流情况</h1>
+  <p class="hint" style="text-indent:0;">【本章规划】1.5页；主笔C；对应模板第四章、评分项"工程文档写作与工程协作交流0.10"及组内互评贡献成绩10%。任务书明确要求报告体现团队分工及每位组员独立完成的工作。</p>
+
+  <h2 style="text-align:left;text-indent:0;">6.1 分工矩阵</h2>
+  <p class="hint" style="text-indent:0;">【写作提示】四人×技术职责×主笔章节×审校对象矩阵，见附录C。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h2 style="text-align:left;text-indent:0;">6.2 协作机制与指导记录</h2>
+  <p class="hint" style="text-indent:0;">【写作提示】单一主文件与版本管理、例会与交叉审校留痕、按九个挑战点建"证据包"、指导记录在线填写与确认。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h2 style="text-align:left;text-indent:0;">6.3 每人独立完成的工作说明</h2>
+  <p class="hint" style="text-indent:0;">【写作提示】逐人写明独占的技术产出与独立完成的工作：A（硬件/PCB、总体、集成、统稿）、B（GY-86、接收机、需求建模与问题择优）、C（电机、启动硬件子系统、验证测试）、D（蓝牙、接收机、裸机软件集成、工程文档）。与成绩考核表"组内贡献互评—承担的主要工作"一致。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h2 style="text-align:left;text-indent:0;">6.4 交流与组内互评</h2>
+  <p class="hint" style="text-indent:0;">【写作提示】交流成效、意见采纳情况、互评结果与签字情况（互评表须有评分及全体同学与指导教师签字）。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h1 id="section-7" style="text-align:center;text-indent:0;page-break-before:always;">第7章 总结与展望</h1>
+  <p class="hint" style="text-indent:0;">【本章规划】1页；主笔A；管理办法要求"参考文献应列在报告结论后"，故结论置此。</p>
+
+  <h2 style="text-align:left;text-indent:0;">7.1 结论与本期成果</h2>
+  <p class="hint" style="text-indent:0;">【写作提示】结论先行，概述本期完成的工作、技术水平与主要成果，回证1.5择优结论。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h2 style="text-align:left;text-indent:0;">7.2 后续阶段展望</h2>
+  <p class="hint" style="text-indent:0;">【写作提示】呼应进阶式三阶段与4.3遗留问题。</p>
+  <p style="text-indent:2em;">【待填：正文】</p>
+
+  <h1 id="section-8" style="text-align:center;text-indent:0;page-break-before:always;">参考文献</h1>
+  <p class="hint" style="text-indent:0;">【骨架说明】按 GBT7714-2005 顺序编码制，在正文中标注[1][2]，并按引用顺序附于文末；只列作者直接阅读过且在正文中被引用过的正式发表文献；标注标准统一、不混用；参考文献行间距20磅，不在一篇文献中间换页；页眉打印"参考文献"。主笔D。</p>
+  <p style="text-indent:0;">[1] 【待填：作者.文题[文献类型标志].刊名/出版地:出版者,年,卷(期):起-止页码】</p>
+  <p style="text-indent:0;">[2] 【待填：STM32/GY-86/蓝牙/电调等数据手册、参考手册或应用笔记】</p>
+  <p style="text-indent:0;">[3] 【待填】</p>
+
+  <h1 id="section-9" style="text-align:center;text-indent:0;page-break-before:always;">致谢</h1>
+  <p class="hint" style="text-indent:0;">【骨架说明】限200字以内；对象限于项目过程中对完成报告有较大帮助的团体和人士；页眉打印"致谢"。</p>
+  <p style="text-indent:2em;">【待填：致谢正文】</p>
+
+  <h1 id="section-10" style="text-align:center;text-indent:0;page-break-before:always;">附录</h1>
+  <p class="hint" style="text-indent:0;">【骨架说明】可含正文内不便列出的冗长推导、辅助性工具或表格、重复性数据图表、计算程序和说明等。以下附录A～E为骨架自带的编写协作说明，正式提交前可按需保留或删除。</p>
+
+  <h2 style="text-align:left;text-indent:0;">附录A 骨架使用说明与篇幅规划</h2>
+  <p class="hint" style="text-indent:0;">【骨架说明】正文约35页（含参考文献/致谢/附录），前置约2页另计，全册约37页；设计主体20页按硬件35%/软件65%分配；报告文字量底线4000字，建议按≥8000字准备，代码与图表另计。老师板书：项目需求3页、总体2～3页、硬件35%、软件65%（含"实现（代码）"与"验证"）、参考文献收尾。挑战1（KEIL点灯闪烁）四人均独立完成且过于简单，不列入报告：不设节、不进需求规格表/完成度表/测试用例/演示视频、不占页。</p>
+  <table>
+    <caption>表A-1 篇幅与重点分配表</caption>
+    <colgroup><col width="30%"><col width="16%"><col width="54%"></colgroup>
+    <thead><tr><th>板块</th><th>页数</th><th>重点</th></tr></thead>
+    <tbody>
+      <tr><td>第1章 项目需求与总体设计</td><td>6</td><td>需求3页、总体2～3页</td></tr>
+      <tr><td>第2章 硬件子系统设计与实现</td><td>7</td><td>硬件35%，图纸/实物/引脚表为主</td></tr>
+      <tr><td>第3章 软件子系统设计与实现</td><td>13</td><td>软件65%，实现(代码)约8页、验证约2页</td></tr>
+      <tr><td>第4～7章</td><td>7</td><td>模板四章规定动作</td></tr>
+      <tr><td>参考文献、致谢、附录</td><td>2</td><td>参考文献收尾</td></tr>
+      <tr><td>正文合计</td><td>35</td><td>设计主体7+13=20页，精确命中35%/65%</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="text-align:left;text-indent:0;">附录B 九个挑战点—章节—证据—负责人映射</h2>
+  <table>
+    <caption>表B-1 九个挑战点映射表</caption>
+    <colgroup><col width="26%"><col width="18%"><col width="34%"><col width="22%"></colgroup>
+    <thead><tr><th>挑战</th><th>归属章节</th><th>必须留存的证据</th><th>负责人</th></tr></thead>
+    <tbody>
+      <tr><td>挑战2 AD设计STM32硬件原理图</td><td>2.2</td><td>原理图、元件选型表、ERC/网表、数据手册引文</td><td>A</td></tr>
+      <tr><td>挑战3 AD设计STM32硬件PCB图</td><td>2.3</td><td>布局布线图、DRC、打样/焊接实物照</td><td>A</td></tr>
+      <tr><td>挑战7 转接板原理图及PCB图设计与制作</td><td>2.4</td><td>原理图/PCB图/引脚映射表/实物与装配照/连通性测试</td><td>A</td></tr>
+      <tr><td>挑战4 裸机驱动GY-86</td><td>3.2.1</td><td>IIC时序、驱动代码框、传感器原始读数</td><td>B</td></tr>
+      <tr><td>挑战5 裸机驱动蓝牙</td><td>3.2.2</td><td>USART配置、AT指令/数据帧、串口日志</td><td>D</td></tr>
+      <tr><td>挑战6 裸机驱动电机</td><td>3.2.3</td><td>定时器PWM配置、占空比—转速实测、波形</td><td>C</td></tr>
+      <tr><td>挑战8 硬件子系统接收并解析遥控器命令</td><td>2.5 + 3.3</td><td>接口与PWM捕获波形、命令帧定义、解析代码与状态机</td><td>B+D（A提供硬件侧、C提供用例）</td></tr>
+      <tr><td>挑战9 启动硬件子系统</td><td>3.4</td><td>上电启动流程、初始化序列、各模块自检结果</td><td>C（唯一负责人）</td></tr>
+      <tr><td>挑战10 在自研硬件上实现裸机软件集成</td><td>3.5 + 5.2 + 7</td><td>主调度/集成代码、全模块联调记录、整机演示视频</td><td>A+D</td></tr>
+      <tr><td>验证（老师板书）</td><td>3.6</td><td>测试工具、用例与结果表、需求—测试追溯矩阵</td><td>C（全组协作）</td></tr>
+      <tr><td>问题与择优（评分0.30）</td><td>第4章</td><td>每问题≥2方案、文献、择优理由与实测回证</td><td>B（全组供素材）</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="text-align:left;text-indent:0;">附录C 分工与交叉审校安排</h2>
+  <p class="hint" style="text-indent:0;">【骨架说明】A＝组长（你，嵌入式，硬件/PCB主责）；B＝GY-86与接收机；C＝电机与验证；D＝蓝牙、接收机与集成。挑战9按本轮要求由C单人负责，A不再牵头。每章章首承上、章末启下；关键交付物链：1.2需求规格表 → 1.4引脚/定时器分配表 → 2.4转接板引脚映射表 → 3.2初始化代码 → 3.4启动自检 → 3.5集成主调度 → 3.6测试与追溯矩阵 → 5.2九挑战完成度对照表。</p>
+  <table>
+    <caption>表C-1 四人分工与审校矩阵</caption>
+    <colgroup><col width="14%"><col width="30%"><col width="30%"><col width="26%"></colgroup>
+    <thead><tr><th>成员</th><th>技术职责</th><th>主笔章节</th><th>交叉审校</th></tr></thead>
+    <tbody>
+      <tr><td>A（组长）</td><td>挑战2/3/7 硬件与PCB；挑战10集成（与D）；总体设计；统稿、指导记录、答辩主讲</td><td>1.1/1.4/1.5、第2章、3.5（与D）、第7章</td><td>终审全书；审3.2.1硬件接口、3.2.3电调供电、3.3硬件侧</td></tr>
+      <tr><td>B</td><td>挑战4 GY-86；挑战8接收机（与D）</td><td>1.2/1.3、3.2.1、3.3（与D）、第4章</td><td>审第2章引脚映射与初始化一致性；审引文标注</td></tr>
+      <tr><td>C</td><td>挑战6电机；挑战9启动硬件子系统（唯一负责人）；验证测试</td><td>3.1、3.2.3、3.4、3.6、第5章、第6章</td><td>审1.2需求可测性、3.2.2串口验证、3.3与3.6用例覆盖</td></tr>
+      <tr><td>D</td><td>挑战5蓝牙；挑战8（与B）；挑战10（与A）；代码仓库与工程文档</td><td>3.2.2、3.3（与B）、3.5（与A）、前置与参考文献/致谢/附录</td><td>审1.4/1.5与软件架构一致性、全文格式与GBT7714标注</td></tr>
+    </tbody>
+  </table>
+  <p class="hint" style="text-indent:0;">【审校清单】① 内容自审：评分5项逐项可定位、多方案择优与文献到位、需求—设计—代码—测试闭环、35/65、需求3页/总体2～3页、挑战1无残留；② 交叉审：按上表，重点查章节衔接与术语/编号一致性；③ 组长终审：对照附录D格式规范与附录E装订清单。</p>
+
+  <h2 style="text-align:left;text-indent:0;">附录D 编写与格式规范</h2>
+  <p class="hint" style="text-indent:0;">【骨架说明】依据《信软学院进阶式挑战性综合项目I/II/III管理办法》6.2、6.3、6.4、6.5 与通知要求，组稿时逐项核对：</p>
+  <table>
+    <caption>表D-1 格式与合规核对表</caption>
+    <colgroup><col width="30%"><col width="70%"></colgroup>
+    <thead><tr><th>项目</th><th>要求</th></tr></thead>
+    <tbody>
+      <tr><td>篇幅</td><td>综合项目I总结报告≥4000字；正文双面打印A4；有章标题的页必须在正面（中期报告）</td></tr>
+      <tr><td>摘要与关键词</td><td>摘要150～200字（设计意义、主要工作、重要结论）；关键词3～5个</td></tr>
+      <tr><td>目录</td><td>从第一章开始；摘要、主要符号表等前置部分不入目录；章标题黑体不缩进，一级节缩进2个半角空格</td></tr>
+      <tr><td>标题层次</td><td>每章另起一页；层次代号"第1章 / 1.1 / 1.1.1 / 1.1.1.1"；章序与章名间空1个半角字符；标题不超一行、不加标点、尽量不用英文缩写</td></tr>
+      <tr><td>字体字号</td><td>中文正文宋体、各级标题黑体、数字与英文 Times New Roman；章标题小三、一级节四号、参考文献标题黑体小三</td></tr>
+      <tr><td>段落行距</td><td>正文起至末页20磅行距，首行空4个半角字符；章标题段前段后30磅、一级节18磅、二级节12磅、三级节6磅；图表公式与正文间6磅</td></tr>
+      <tr><td>页面</td><td>页边距上下3.5cm、左右3cm；页眉页脚距边界2.75cm；页码居中、Times New Roman小五；摘要至正文前罗马数字，正文起阿拉伯数字</td></tr>
+      <tr><td>页眉</td><td>除封面外都有页眉；摘要页"摘要"、目录页"目录"；奇数页为章号+章名，偶数页"信软学院进阶式挑战性综合项目I报告"；参考文献页"参考文献"、致谢页"致谢"；宋体五号居中、单横线</td></tr>
+      <tr><td>图表公式代码</td><td>分章连续编号（图2-5、表3-2、式5-1）；图题居中置于图下、表题居中置于表上；表内中文宋体五号、数字英文Times New Roman 10.5磅；图之前正文须有提示句；代码放代码框（表格框），英文5号Consolas、中文5号宋体、单倍行距，每段代码有代码题</td></tr>
+      <tr><td>参考文献</td><td>GBT7714-2005顺序编码制，正文标注[ ]，列于结论后；行距20磅，不在一条文献中间换页</td></tr>
+      <tr><td>致谢</td><td>限200字以内</td></tr>
+      <tr><td>语言</td><td>平实流畅、文字简炼，避免文学性/感情色彩词语；立论正确、层次分明、逻辑清楚、论据充分可靠；非通用新名词术语首次出现时解释</td></tr>
+      <tr><td>评分项覆盖</td><td>需求分析建模与复杂工程问题归纳0.15、实施方案与可行性研究0.30、存在的主要问题与解决方案0.30、执行情况与完成度0.15、工程文档写作与工程协作交流0.10</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="text-align:left;text-indent:0;">附录E 装订顺序与提交清单</h2>
+  <p class="hint" style="text-indent:0;">【骨架说明】通知与办法6.1的装订顺序（从上到下1～12）：浅绿色硬质封面 → 课题任务书（指导老师处获取有内容的版本，双面打印）→ 中期考核表（A4双面）→ 成绩考核表（A4双面，含组内贡献互评，须有评分及全体同学与指导教师签字）→ 总结报告（摘要、目录、主要符号表、正文、参考文献、致谢、附录）→ 中期报告（A4，正文双面，有章标题的页在正面）→ 封底；PDF电子版组装顺序相同，按指导教师要求组装。答辩：2027年1月11日9:00，嵌入式方向第四教学楼201，组内所有学生到场；PPT阐述+成果展示最多8分钟、专家提问5分钟，PPT着重讲本阶段完成的工作和技术难点，成果展示建议提前录制视频现场播放。答辩后按评审组意见整改报告，经指导教师确认后装订提交纸质档与电子档。</p>
+  <p class="hint" style="text-indent:0;">【倒排节点】12/24–12/28 核对最终分组名单与任务书版本、素材归集；12/29–1/3 初稿（≥4000字）；1/4–1/6 挑战9/10联调、交叉审校、统稿排版；1/7–1/8 指导教师审核、中期报告/考核表/互评签字、PPT与演示视频；1/9–1/10 彩排与装订复核；1/11 答辩；答辩后整改装订提交。</p>
+
+  <p style="text-indent:0;">（骨架完）</p>
+</section>
+
+</body>
+</html>
