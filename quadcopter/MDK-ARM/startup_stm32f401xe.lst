@@ -740,10 +740,10 @@ ARM Macro Assembler    Page 12
               00000000 
 Command Line: --debug --xref --diag_suppress=9931 --cpu=Cortex-M4.fp.sp --apcs=
 interwork --depend=quadcopter\startup_stm32f401xe.d -oquadcopter\startup_stm32f
-401xe.o -I.\RTE\_quadcopter -ID:\Keil5\ARM\PACK\ARM\CMSIS\6.2.0\CMSIS\Core\Incl
-ude -ID:\Keil5\ARM\PACK\Keil\STM32F4xx_DFP\3.1.1\Device\Include --predefine="__
-UVISION_VERSION SETA 543" --predefine="STM32F401xE SETA 1" --predefine="_RTE_ S
-ETA 1" --list=startup_stm32f401xe.lst startup_stm32f401xe.s
+401xe.o -I.\RTE\_quadcopter -ID:\SofatwareCache\Arm\Packs\ARM\CMSIS\6.1.0\CMSIS
+\Core\Include -ID:\SofatwareCache\Arm\Packs\Keil\STM32F4xx_DFP\3.1.1\Device\Inc
+lude --predefine="__UVISION_VERSION SETA 540" --predefine="STM32F401xE SETA 1" 
+--predefine="_RTE_ SETA 1" --list=startup_stm32f401xe.lst startup_stm32f401xe.s
 
 
 
